@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tohfah - Premium Gifting</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tohfah.css">
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full overflow-auto scrollbar-hide"><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 nav-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+  <div class="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden">
+    <img 
+      src="/assets/logo" 
+      alt="Tohfah Logo" 
+      class="w-full h-full object-contain"
+    />
+  </div>
+
+  <span id="nav-title" class="font-display text-xl font-semibold" style="color: var(--text-primary)">
+    Tohfah
+  </span>
+</div>
+
+<div class="hidden md:flex items-center gap-8"><button id="nav-home-link" onclick="showPage('home')" class="text-sm font-medium hover:text-purple-600 transition" style="color: var(--text-secondary)">Home</button> <button id="nav-gifts-link" onclick="showPage('gifts')" class="text-sm font-medium hover:text-purple-600 transition" style="color: var(--text-secondary)">Gifts</button> <button id="nav-occasions-link" onclick="showPage('occasions')" class="text-sm font-medium hover:text-purple-600 transition" style="color: var(--text-secondary)">Occasions</button> <button id="nav-orders-link" onclick="showPage('orders')" class="text-sm font-medium hover:text-purple-600 transition" style="color: var(--text-secondary)">My Orders</button>
+      </div>
+<div class="flex items-center gap-3"><div class="relative"><button id="nav-avatar-btn" onclick="toggleProfileMenu(event)" class="w-9 h-9 rounded-full overflow-hidden border" style="border-color: var(--border)" aria-label="Open profile menu"><img id="nav-avatar-img" class="w-full h-full object-cover hidden" alt="Profile photo"><span id="nav-avatar-fallback" class="w-full h-full flex items-center justify-center text-xs font-semibold" style="color: var(--text-primary); background: var(--bg-secondary)">U</span></button><div id="profile-menu" class="hidden absolute right-0 top-11 w-44 rounded-xl border shadow-xl z-[60]" style="background: var(--bg-secondary); border-color: var(--border)"><button id="profile-menu-profile-btn" onclick="handleProfileMenuProfile()" class="w-full text-left px-4 py-2.5 text-sm hover:bg-purple-100 dark:hover:bg-purple-900/30" style="color: var(--text-primary)">Profile</button><button id="profile-menu-auth-btn" onclick="handleProfileMenuAuth()" class="w-full text-left px-4 py-2.5 text-sm border-t hover:bg-purple-100 dark:hover:bg-purple-900/30" style="color: var(--text-primary); border-color: var(--border)">Login</button></div></div> <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-purple-100 dark:hover:bg-purple-900/30 transition" aria-label="Toggle dark mode"> <span id="theme-icon" class="text-xl">&#127769;</span> </button> <!-- Language Button --> <div class="relative"> <button onclick="toggleLanguageMenu()" class="p-2 rounded-lg hover:bg-purple-100 dark:hover:bg-purple-900/30 transition flex items-center gap-1" aria-label="Change language"> <span class="text-xl">🌐</span> <span id="language-btn-text" class="text-sm font-medium" style="color: var(--text-secondary)">English</span> </button> <div id="language-menu" class="hidden absolute right-0 top-11 w-36 rounded-xl border shadow-xl z-[60]" style="background: var(--bg-secondary); border-color: var(--border)"> <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-purple-100 dark:hover:bg-purple-900/30" style="color: var(--text-primary)">English</button> <button onclick="changeLanguage('kn')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-purple-100 dark:hover:bg-purple-900/30" style="color: var(--text-primary)">ಕನ್ನಡ</button> <button onclick="changeLanguage('hi')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-purple-100 dark:hover:bg-purple-900/30" style="color: var(--text-primary)">हिन्दी</button> </div> </div> <button onclick="openCart()" class="relative p-2 rounded-lg hover:bg-purple-100 dark:hover:bg-purple-900/30 transition" aria-label="Open cart"> <span class="text-xl">&#128722;</span> <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-purple-600 text-white text-xs rounded-full flex items-center justify-center hidden">0</span> </button>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="pt-16"><!-- Home Page -->
+    <div id="home-page" class="page"><!-- Hero Section -->
+     <section class="hero-gradient py-20 px-4">
+      <div class="max-w-7xl mx-auto">
+       <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="fade-in">
+         <p class="text-purple-600 dark:text-purple-400 font-medium mb-4" id="hero-tagline">Premium Gifting for Every Occasion</p>
+         <h1 id="hero-heading" class="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" style="color: var(--text-primary)">Send Love, Wrapped <span class="gradient-text">Beautifully</span></h1>
+         <p id="hero-subtext" class="text-lg mb-8" style="color: var(--text-secondary)">Curated gifts for every celebration. From Diwali to birthdays, surprise your loved ones across India with thoughtfully chosen presents.</p>
+         <div class="flex flex-wrap gap-4"><button onclick="showPage('gifts')" class="btn-primary px-8 py-3 rounded-full font-medium"> Explore Gifts </button> <button onclick="showPage('occasions')" class="btn-secondary px-8 py-3 rounded-full font-medium"> Shop by Occasion </button>
+         </div>
+        </div>
+        <div class="relative">
+         <div class="float-animation">
+          <div class="grid grid-cols-2 gap-4">
+           <div class="glass-card rounded-2xl p-6 transform rotate-2"><span class="text-5xl">💐</span>
+            <p class="mt-3 font-medium" style="color: var(--text-primary)">Fresh Flowers</p>
+           </div>
+           <div class="glass-card rounded-2xl p-6 transform -rotate-2 mt-8"><span class="text-5xl">🎂</span>
+            <p class="mt-3 font-medium" style="color: var(--text-primary)">Cakes &amp; Sweets</p>
+           </div>
+           <div class="glass-card rounded-2xl p-6 transform -rotate-3"><span class="text-5xl">🎁</span>
+            <p class="mt-3 font-medium" style="color: var(--text-primary)">Gift Hampers</p>
+           </div>
+           <div class="glass-card rounded-2xl p-6 transform rotate-3 mt-8"><span class="text-5xl">💎</span>
+            <p class="mt-3 font-medium" style="color: var(--text-primary)">Luxury Items</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Featured Categories -->
+     <section class="py-16 px-4">
+      <div class="max-w-7xl mx-auto">
+       <h2 class="font-display text-3xl font-bold text-center mb-12" style="color: var(--text-primary)">Shop by Category</h2>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div onclick="filterByCategory('flowers')" class="glass-card rounded-2xl p-6 text-center cursor-pointer hover:scale-105 transition"><span class="text-4xl">💐</span>
+         <p class="mt-3 font-medium" style="color: var(--text-primary)">Flowers</p>
+         <p class="text-sm mt-1" style="color: var(--text-secondary)">Fresh bouquets</p>
+        </div>
+        <div onclick="filterByCategory('sweets')" class="glass-card rounded-2xl p-6 text-center cursor-pointer hover:scale-105 transition"><span class="text-4xl">🍫</span>
+         <p class="mt-3 font-medium" style="color: var(--text-primary)">Sweets &amp; Chocolates</p>
+         <p class="text-sm mt-1" style="color: var(--text-secondary)">Delicious treats</p>
+        </div>
+        <div onclick="filterByCategory('electronics')" class="glass-card rounded-2xl p-6 text-center cursor-pointer hover:scale-105 transition"><span class="text-4xl">📱</span>
+         <p class="mt-3 font-medium" style="color: var(--text-primary)">Electronics</p>
+         <p class="text-sm mt-1" style="color: var(--text-secondary)">Gadgets &amp; tech</p>
+        </div>
+        <div onclick="filterByCategory('personalized')" class="glass-card rounded-2xl p-6 text-center cursor-pointer hover:scale-105 transition"><span class="text-4xl">✨</span>
+         <p class="mt-3 font-medium" style="color: var(--text-primary)">Personalized</p>
+         <p class="text-sm mt-1" style="color: var(--text-secondary)">Custom gifts</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- Featured Occasions -->
+     <section class="py-16 px-4" style="background: var(--bg-secondary)">
+      <div class="max-w-7xl mx-auto">
+       <h2 class="font-display text-3xl font-bold text-center mb-4" style="color: var(--text-primary)">Celebrate Every Moment</h2>
+       <p class="text-center mb-12" style="color: var(--text-secondary)">Find the perfect gift for every Indian festival and celebration</p>
+       <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div onclick="filterByOccasion('diwali')" class="glass-card rounded-xl p-4 text-center cursor-pointer hover:scale-105 transition"><span class="text-3xl">🪔</span>
+         <p class="mt-2 font-medium text-sm" style="color: var(--text-primary)">Diwali</p>
+        </div>
+        <div onclick="filterByOccasion('holi')" class="glass-card rounded-xl p-4 text-center cursor-pointer hover:scale-105 transition"><span class="text-3xl">🎨</span>
+         <p class="mt-2 font-medium text-sm" style="color: var(--text-primary)">Holi</p>
+        </div>
+        <div onclick="filterByOccasion('rakhi')" class="glass-card rounded-xl p-4 text-center cursor-pointer hover:scale-105 transition"><span class="text-3xl">🧵</span>
+         <p class="mt-2 font-medium text-sm" style="color: var(--text-primary)">Raksha Bandhan</p>
+        </div>
+        <div onclick="filterByOccasion('birthday')" class="glass-card rounded-xl p-4 text-center cursor-pointer hover:scale-105 transition"><span class="text-3xl">🎂</span>
+         <p class="mt-2 font-medium text-sm" style="color: var(--text-primary)">Birthday</p>
+        </div>
+        <div onclick="filterByOccasion('anniversary')" class="glass-card rounded-xl p-4 text-center cursor-pointer hover:scale-105 transition"><span class="text-3xl">💍</span>
+         <p class="mt-2 font-medium text-sm" style="color: var(--text-primary)">Anniversary</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- Why Choose Us -->
+     <section class="py-16 px-4">
+      <div class="max-w-7xl mx-auto">
+       <h2 class="font-display text-3xl font-bold text-center mb-12" style="color: var(--text-primary)">Why Choose Tohfah?</h2>
+       <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center">
+         <div class="w-16 h-16 mx-auto rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mb-4"><span class="text-2xl">🚚</span>
+         </div>
+         <h3 class="font-semibold mb-2" style="color: var(--text-primary)">Pan-India Delivery</h3>
+         <p class="text-sm" style="color: var(--text-secondary)">Deliver to all 28 states and 8 UTs</p>
+        </div>
+        <div class="text-center">
+         <div class="w-16 h-16 mx-auto rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mb-4"><span class="text-2xl">⚡</span>
+         </div>
+         <h3 class="font-semibold mb-2" style="color: var(--text-primary)">Same Day Delivery</h3>
+         <p class="text-sm" style="color: var(--text-secondary)">Express delivery in major cities</p>
+        </div>
+        <div class="text-center">
+         <div class="w-16 h-16 mx-auto rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mb-4"><span class="text-2xl">🔒</span>
+         </div>
+         <h3 class="font-semibold mb-2" style="color: var(--text-primary)">Secure Payments</h3>
+         <p class="text-sm" style="color: var(--text-secondary)">UPI, Cards &amp; Cash on Delivery</p>
+        </div>
+        <div class="text-center">
+         <div class="w-16 h-16 mx-auto rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mb-4"><span class="text-2xl">💝</span>
+         </div>
+         <h3 class="font-semibold mb-2" style="color: var(--text-primary)">Personal Touch</h3>
+         <p class="text-sm" style="color: var(--text-secondary)">Add custom messages &amp; cards</p>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div><!-- Gifts Page -->
+    <div id="gifts-page" class="page hidden">
+     <section class="py-8 px-4">
+      <div class="max-w-7xl mx-auto">
+       <h1 class="font-display text-3xl font-bold mb-8" style="color: var(--text-primary)">Find the Perfect Gift</h1><!-- Smart Filters -->
+       <div class="glass-card rounded-2xl p-6 mb-8">
+        <h3 class="font-semibold mb-4" style="color: var(--text-primary)">🎯 Smart Gift Finder</h3>
+        <div class="grid md:grid-cols-4 gap-4">
+         <div><label class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Occasion</label> <select id="filter-occasion" onchange="applyFilters()" class="input-field w-full px-4 py-2 rounded-lg"> <option value="">All Occasions</option> <option value="diwali">Diwali</option> <option value="holi">Holi</option> <option value="rakhi">Raksha Bandhan</option> <option value="eid">Eid</option> <option value="christmas">Christmas</option> <option value="birthday">Birthday</option> <option value="anniversary">Anniversary</option> <option value="wedding">Wedding</option> <option value="valentines_day">Valentine's Day</option> <option value="navratri">Navratri</option> <option value="ganesh_chaturthi">Ganesh Chaturthi</option> </select>
+         </div>
+         <div><label class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Gender</label> <select id="filter-gender" onchange="applyFilters()" class="input-field w-full px-4 py-2 rounded-lg"> <option value="">All</option> <option value="male">👨 For Him</option> <option value="female">👩 For Her</option> <option value="unisex">🎁 Unisex</option> </select>
+         </div>
+         <div><label class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Age Group</label> <select id="filter-age" onchange="applyFilters()" class="input-field w-full px-4 py-2 rounded-lg"> <option value="">All Ages</option> <option value="kids">👶 Kids (0-12)</option> <option value="teens">🧑 Teens (13-19)</option> <option value="adults">👨 Adults (20-50)</option> <option value="seniors">👴 Seniors (50+)</option> </select>
+         </div>
+         <div><label class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Price Range</label> <select id="filter-price" onchange="applyFilters()" class="input-field w-full px-4 py-2 rounded-lg"> <option value="">All Prices</option> <option value="budget">Under ₹500</option> <option value="mid">₹500 - ₹2000</option> <option value="premium">₹2000 - ₹5000</option> <option value="luxury">Above ₹5000</option> </select>
+         </div>
+        </div>
+       </div><!-- Category Chips -->
+       <div class="flex flex-wrap gap-2 mb-8"><button onclick="filterByCategory('')" class="filter-chip px-4 py-2 rounded-full text-sm font-medium active" id="chip-all">All</button> <button onclick="filterByCategory('flowers')" class="filter-chip px-4 py-2 rounded-full text-sm font-medium" id="chip-flowers">💐 Flowers</button> <button onclick="filterByCategory('sweets')" class="filter-chip px-4 py-2 rounded-full text-sm font-medium" id="chip-sweets">🍫 Sweets</button> <button onclick="filterByCategory('cakes')" class="filter-chip px-4 py-2 rounded-full text-sm font-medium" id="chip-cakes">🎂 Cakes</button> <button onclick="filterByCategory('electronics')" class="filter-chip px-4 py-2 rounded-full text-sm font-medium" id="chip-electronics">📱 Electronics</button> <button onclick="filterByCategory('fashion')" class="filter-chip px-4 py-2 rounded-full text-sm font-medium" id="chip-fashion">👗 Fashion</button> <button onclick="filterByCategory('personalized')" class="filter-chip px-4 py-2 rounded-full text-sm font-medium" id="chip-personalized">✨ Personalized</button> <button onclick="filterByCategory('hampers')" class="filter-chip px-4 py-2 rounded-full text-sm font-medium" id="chip-hampers">🎁 Hampers</button>
+       </div><!-- Products Grid -->
+       <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"><!-- Products will be rendered here -->
+       </div>
+      </div>
+     </section>
+    </div><!-- Occasions Page -->
+    <div id="occasions-page" class="page hidden">
+     <section class="py-8 px-4">
+      <div class="max-w-7xl mx-auto">
+       <h1 class="font-display text-3xl font-bold mb-4" style="color: var(--text-primary)">Shop by Occasion</h1>
+       <p class="mb-8" style="color: var(--text-secondary)">Find curated gifts perfect for every Indian celebration</p>
+       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Indian Festivals -->
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('diwali')">
+         <div class="h-32 bg-gradient-to-r from-orange-400 to-yellow-500 flex items-center justify-center"><span class="text-6xl">🪔</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">Diwali</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Diyas, sweets, dry fruits &amp; festive hampers</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('holi')">
+         <div class="h-32 bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 flex items-center justify-center"><span class="text-6xl">🎨</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">Holi</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Colors, sweets &amp; celebration hampers</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('rakhi')">
+         <div class="h-32 bg-gradient-to-r from-red-400 to-pink-500 flex items-center justify-center"><span class="text-6xl">🧵</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">Raksha Bandhan</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Rakhis, sweets &amp; gifts for siblings</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('eid')">
+         <div class="h-32 bg-gradient-to-r from-emerald-400 to-teal-500 flex items-center justify-center"><span class="text-6xl">🌙</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">Eid</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Sweets, attars &amp; festive gifts</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('christmas')">
+         <div class="h-32 bg-gradient-to-r from-red-500 to-green-500 flex items-center justify-center"><span class="text-6xl">🎄</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">Christmas</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Cakes, decorations &amp; holiday gifts</p>
+         </div>
+        </div><!-- Life Events -->
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('birthday')">
+         <div class="h-32 bg-gradient-to-r from-purple-400 to-pink-500 flex items-center justify-center"><span class="text-6xl">🎂</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">Birthday</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Cakes, flowers &amp; personalized gifts</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('anniversary')">
+         <div class="h-32 bg-gradient-to-r from-rose-400 to-red-500 flex items-center justify-center"><span class="text-6xl">💍</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">Anniversary</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Romantic gifts &amp; couple hampers</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('wedding')">
+         <div class="h-32 bg-gradient-to-r from-amber-400 to-orange-500 flex items-center justify-center"><span class="text-6xl">💒</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">Wedding</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Premium gifts for newlyweds</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('baby')">
+         <div class="h-32 bg-gradient-to-r from-sky-400 to-blue-500 flex items-center justify-center"><span class="text-6xl">👶</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">New Baby</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Baby essentials &amp; cute gifts</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('valentines_day')">
+         <div class="h-32 bg-gradient-to-r from-pink-500 to-rose-500 flex items-center justify-center"><span class="text-xl font-semibold text-white">Valentine's</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">Valentine's Day</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Romantic flowers, chocolates &amp; keepsakes</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('navratri')">
+         <div class="h-32 bg-gradient-to-r from-orange-500 to-fuchsia-500 flex items-center justify-center"><span class="text-xl font-semibold text-white">Navratri</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">Navratri</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Festive sweets, puja gifts &amp; celebration packs</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition" onclick="filterByOccasion('ganesh_chaturthi')">
+         <div class="h-32 bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-center"><span class="text-base font-semibold text-white">Ganesh Chaturthi</span>
+         </div>
+         <div class="p-6">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">Ganesh Chaturthi</h3>
+          <p class="text-sm" style="color: var(--text-secondary)">Modak hampers, decor &amp; festive gifting</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div><!-- Orders Page -->
+    <div id="orders-page" class="page hidden">
+     <section class="py-8 px-4">
+      <div class="max-w-4xl mx-auto">
+       <h1 class="font-display text-3xl font-bold mb-8" style="color: var(--text-primary)">My Orders</h1>
+       <div id="orders-list"><!-- Orders will be rendered here -->
+       </div>
+       <div id="no-orders" class="glass-card rounded-2xl p-12 text-center"><span class="text-6xl block mb-4">📦</span>
+        <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary)">No orders yet</h3>
+        <p class="mb-6" style="color: var(--text-secondary)">Start spreading joy by sending beautiful gifts!</p><button onclick="showPage('gifts')" class="btn-primary px-6 py-2 rounded-full">Browse Gifts</button>
+       </div>
+      </div>
+     </section>
+    </div>
+<!-- Profile Page -->
+    <div id="profile-page" class="page hidden">
+     <section class="py-8 px-4">
+      <div class="max-w-3xl mx-auto">
+       <h1 class="font-display text-3xl font-bold mb-8" style="color: var(--text-primary)">My Profile</h1>
+       <div class="glass-card rounded-2xl p-6 md:p-8">
+        <div class="flex flex-col md:flex-row gap-6 items-start md:items-center mb-8">
+         <div class="w-28 h-28 rounded-full overflow-hidden border-2 flex items-center justify-center" style="border-color: var(--border); background: var(--bg-primary)">
+          <img id="profile-avatar-img" class="w-full h-full object-cover hidden" alt="Profile photo">
+          <span id="profile-avatar-fallback" class="text-3xl font-semibold" style="color: var(--text-primary)">U</span>
+         </div>
+         <div class="space-y-2">
+          <label for="profile-image-input" class="btn-secondary inline-flex px-4 py-2 rounded-lg cursor-pointer">Upload Display Picture</label>
+          <input type="file" id="profile-image-input" accept="image/*" class="hidden">
+          <button id="remove-profile-image-btn" type="button" class="text-sm hover:text-red-500 transition" style="color: var(--text-secondary)">Remove picture</button>
+          <p class="text-xs" style="color: var(--text-secondary)">Best results: square image, up to 2MB.</p>
+         </div>
+        </div>
+
+        <form id="profile-form" class="grid md:grid-cols-2 gap-4">
+         <div>
+          <label for="profile-name" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Full Name</label>
+          <input type="text" id="profile-name" class="input-field w-full px-4 py-2 rounded-lg" required>
+         </div>
+         <div>
+          <label for="profile-email" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Email</label>
+          <input type="email" id="profile-email" class="input-field w-full px-4 py-2 rounded-lg" required>
+         </div>
+         <div>
+          <label for="profile-phone" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Phone</label>
+          <input type="tel" id="profile-phone" class="input-field w-full px-4 py-2 rounded-lg" required>
+         </div>
+         <div>
+          <label for="profile-password" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">New Password (Optional)</label>
+          <input type="password" id="profile-password" class="input-field w-full px-4 py-2 rounded-lg" placeholder="Leave blank to keep current">
+         </div>
+         <div class="md:col-span-2 flex items-center gap-3 pt-2">
+          <button id="save-profile-btn" type="submit" class="btn-primary px-6 py-2 rounded-lg">Save Changes</button>
+          <span id="profile-status" class="text-sm" style="color: var(--text-secondary)"></span>
+         </div>
+        </form>
+       </div>
+      </div>
+     </section>
+    </div>
+   </main><!-- Cart Sidebar -->
+   <div id="cart-overlay" class="fixed inset-0 z-50 hidden">
+    <div class="modal-overlay absolute inset-0" onclick="closeCart()"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md glass-card shadow-2xl transform transition-transform duration-300">
+     <div class="flex flex-col h-full">
+      <div class="flex items-center justify-between p-6 border-b" style="border-color: var(--border)">
+       <h2 class="font-display text-xl font-semibold" style="color: var(--text-primary)">Your Cart</h2><button onclick="closeCart()" class="p-2 hover:bg-purple-100 dark:hover:bg-purple-900/30 rounded-lg transition"> <span class="text-xl">✕</span> </button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-auto p-6"><!-- Cart items will be rendered here -->
+      </div>
+      <div class="p-6 border-t" style="border-color: var(--border)">
+       <div class="flex justify-between mb-4"><span class="font-medium" style="color: var(--text-primary)">Total</span> <span id="cart-total" class="font-semibold text-lg" style="color: var(--accent)">₹0</span>
+       </div><button id="checkout-btn" onclick="openCheckout()" class="btn-primary w-full py-3 rounded-xl font-medium disabled:opacity-50" disabled> Proceed to Checkout </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Checkout Modal -->
+   <div id="checkout-modal" class="fixed inset-0 z-50 hidden overflow-auto">
+    <div class="modal-overlay absolute inset-0" onclick="closeCheckout()"></div>
+    <div class="relative min-h-full flex items-center justify-center p-4">
+     <div class="glass-card rounded-2xl w-full max-w-2xl my-8 relative">
+      <div class="flex items-center justify-between p-6 border-b" style="border-color: var(--border)">
+       <h2 class="font-display text-xl font-semibold" style="color: var(--text-primary)">Complete Your Order</h2><button onclick="closeCheckout()" class="p-2 hover:bg-purple-100 dark:hover:bg-purple-900/30 rounded-lg transition"> <span class="text-xl">✕</span> </button>
+      </div>
+      <form id="checkout-form" class="p-6"><!-- Step Indicator -->
+       <div class="flex items-center justify-center mb-8">
+        <div class="flex items-center">
+         <div id="step1-indicator" class="w-8 h-8 rounded-full bg-purple-600 text-white flex items-center justify-center text-sm font-medium">
+          1
+         </div>
+         <div class="w-16 h-1 bg-purple-200 dark:bg-purple-800"></div>
+         <div id="step2-indicator" class="w-8 h-8 rounded-full bg-purple-200 dark:bg-purple-800 text-purple-600 flex items-center justify-center text-sm font-medium">
+          2
+         </div>
+         <div class="w-16 h-1 bg-purple-200 dark:bg-purple-800"></div>
+         <div id="step3-indicator" class="w-8 h-8 rounded-full bg-purple-200 dark:bg-purple-800 text-purple-600 flex items-center justify-center text-sm font-medium">
+          3
+         </div>
+        </div>
+       </div><!-- Step 1: Recipient Details -->
+       <div id="checkout-step1">
+        <h3 class="font-semibold mb-4" style="color: var(--text-primary)">📍 Recipient Details</h3>
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+         <div><label for="recipient-name" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Full Name *</label> <input type="text" id="recipient-name" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="Recipient's full name">
+         </div>
+         <div><label for="recipient-phone" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Phone Number *</label> <input type="tel" id="recipient-phone" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="10-digit mobile number">
+         </div>
+        </div>
+        <div class="mb-4"><label for="recipient-address" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Address *</label> <textarea id="recipient-address" required class="input-field w-full px-4 py-2 rounded-lg" rows="2" placeholder="House no, Street, Landmark"></textarea>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4 mb-4">
+         <div><label for="recipient-city" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">City *</label> <input type="text" id="recipient-city" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="City">
+         </div>
+         <div><label for="recipient-state" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">State *</label> <select id="recipient-state" required class="input-field w-full px-4 py-2 rounded-lg"> <option value="">Select State</option> <option value="Andhra Pradesh">Andhra Pradesh</option> <option value="Arunachal Pradesh">Arunachal Pradesh</option> <option value="Assam">Assam</option> <option value="Bihar">Bihar</option> <option value="Chhattisgarh">Chhattisgarh</option> <option value="Goa">Goa</option> <option value="Gujarat">Gujarat</option> <option value="Haryana">Haryana</option> <option value="Himachal Pradesh">Himachal Pradesh</option> <option value="Jharkhand">Jharkhand</option> <option value="Karnataka">Karnataka</option> <option value="Kerala">Kerala</option> <option value="Madhya Pradesh">Madhya Pradesh</option> <option value="Maharashtra">Maharashtra</option> <option value="Manipur">Manipur</option> <option value="Meghalaya">Meghalaya</option> <option value="Mizoram">Mizoram</option> <option value="Nagaland">Nagaland</option> <option value="Odisha">Odisha</option> <option value="Punjab">Punjab</option> <option value="Rajasthan">Rajasthan</option> <option value="Sikkim">Sikkim</option> <option value="Tamil Nadu">Tamil Nadu</option> <option value="Telangana">Telangana</option> <option value="Tripura">Tripura</option> <option value="Uttar Pradesh">Uttar Pradesh</option> <option value="Uttarakhand">Uttarakhand</option> <option value="West Bengal">West Bengal</option> <option value="Delhi">Delhi</option> <option value="Chandigarh">Chandigarh</option> <option value="Puducherry">Puducherry</option> </select>
+         </div>
+         <div><label for="recipient-pincode" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Pincode *</label> <input type="text" id="recipient-pincode" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="6-digit pincode">
+         </div>
+        </div>
+        <div class="flex justify-end"><button type="button" onclick="nextStep(2)" class="btn-primary px-6 py-2 rounded-lg">Continue →</button>
+        </div>
+       </div><!-- Step 2: Sender Details & Message -->
+       <div id="checkout-step2" class="hidden">
+        <h3 class="font-semibold mb-4" style="color: var(--text-primary)">💌 Sender Details &amp; Gift Message</h3>
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+         <div><label for="sender-name" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Your Name *</label> <input type="text" id="sender-name" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="Your full name">
+         </div>
+         <div><label for="sender-email" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Email *</label> <input type="email" id="sender-email" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="your@email.com">
+         </div>
+        </div>
+        <div class="mb-4"><label for="gift-occasion" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Occasion</label> <select id="gift-occasion" class="input-field w-full px-4 py-2 rounded-lg"> <option value="">Select Occasion (Optional)</option> <option value="Birthday">Birthday</option> <option value="Anniversary">Anniversary</option> <option value="Diwali">Diwali</option> <option value="Holi">Holi</option> <option value="Raksha Bandhan">Raksha Bandhan</option> <option value="Eid">Eid</option> <option value="Christmas">Christmas</option> <option value="Wedding">Wedding</option> <option value="Valentine's Day">Valentine's Day</option> <option value="Navratri">Navratri</option> <option value="Ganesh Chaturthi">Ganesh Chaturthi</option> <option value="Just Because">Just Because</option> </select>
+        </div>
+        <div class="mb-4"><label for="gift-message" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Gift Message (Optional)</label> <textarea id="gift-message" class="input-field w-full px-4 py-2 rounded-lg" rows="3" placeholder="Write a heartfelt message for the recipient..."></textarea>
+        </div>
+        <div class="flex justify-between"><button type="button" onclick="prevStep(1)" class="btn-secondary px-6 py-2 rounded-lg">← Back</button> <button type="button" onclick="nextStep(3)" class="btn-primary px-6 py-2 rounded-lg">Continue →</button>
+        </div>
+       </div><!-- Step 3: Payment -->
+       <div id="checkout-step3" class="hidden">
+        <h3 class="font-semibold mb-4" style="color: var(--text-primary)">💳 Payment Method</h3>
+        <div class="space-y-3 mb-6">
+         <div class="payment-option p-4 rounded-xl flex items-center gap-4" onclick="selectPayment('upi')"><input type="radio" name="payment" value="upi" id="pay-upi" class="w-4 h-4 text-purple-600"> <label for="pay-upi" class="flex-1 cursor-pointer">
+           <div class="flex items-center gap-3"><span class="text-2xl">📱</span>
+            <div>
+             <p class="font-medium" style="color: var(--text-primary)">UPI</p>
+             <p class="text-sm" style="color: var(--text-secondary)">GPay, PhonePe, Paytm, BHIM</p>
+            </div>
+           </div></label>
+         </div>
+         <div class="payment-option p-4 rounded-xl flex items-center gap-4" onclick="selectPayment('card')"><input type="radio" name="payment" value="card" id="pay-card" class="w-4 h-4 text-purple-600"> <label for="pay-card" class="flex-1 cursor-pointer">
+           <div class="flex items-center gap-3"><span class="text-2xl">💳</span>
+            <div>
+             <p class="font-medium" style="color: var(--text-primary)">Credit / Debit Card</p>
+             <p class="text-sm" style="color: var(--text-secondary)">Visa, Mastercard, RuPay</p>
+            </div>
+           </div></label>
+         </div>
+         <div class="payment-option p-4 rounded-xl flex items-center gap-4" onclick="selectPayment('cod')"><input type="radio" name="payment" value="cod" id="pay-cod" class="w-4 h-4 text-purple-600"> <label for="pay-cod" class="flex-1 cursor-pointer">
+           <div class="flex items-center gap-3"><span class="text-2xl">💵</span>
+            <div>
+             <p class="font-medium" style="color: var(--text-primary)">Cash on Delivery</p>
+             <p class="text-sm" style="color: var(--text-secondary)">Pay when you receive</p>
+            </div>
+           </div></label>
+         </div>
+        </div><!-- Order Summary -->
+        <div class="glass-card rounded-xl p-4 mb-6" style="background: var(--bg-primary)">
+         <h4 class="font-medium mb-3" style="color: var(--text-primary)">Order Summary</h4>
+         <div id="checkout-summary" class="space-y-2 mb-3"><!-- Summary items will be rendered here -->
+         </div>
+         <div class="border-t pt-3" style="border-color: var(--border)">
+          <div class="flex justify-between items-center"><span class="font-semibold" style="color: var(--text-primary)">Total</span> <span id="checkout-total" class="font-bold text-lg" style="color: var(--accent)">₹0</span>
+          </div>
+         </div>
+        </div>
+        <div class="flex justify-between"><button type="button" onclick="prevStep(2)" class="btn-secondary px-6 py-2 rounded-lg">← Back</button> <button type="submit" id="place-order-btn" class="btn-primary px-8 py-2 rounded-lg"> <span id="place-order-text">Place Order</span> <span id="place-order-loading" class="hidden">Processing...</span> </button>
+        </div>
+       </div>
+      </form>
+     </div>
+    </div>
+   </div><!-- Success Modal -->
+   <div id="success-modal" class="fixed inset-0 z-50 hidden">
+    <div class="modal-overlay absolute inset-0"></div>
+    <div class="relative min-h-full flex items-center justify-center p-4">
+     <div class="glass-card rounded-2xl w-full max-w-md p-8 text-center relative fade-in">
+      <div class="w-20 h-20 mx-auto rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mb-6"><span class="text-4xl">✅</span>
+      </div>
+      <h2 class="font-display text-2xl font-bold mb-2" style="color: var(--text-primary)">Order Placed!</h2>
+      <p class="mb-2" style="color: var(--text-secondary)">Your gift is on its way to spreading joy.</p>
+      <p class="text-sm mb-6" style="color: var(--text-secondary)">Order ID: <span id="success-order-id" class="font-mono" style="color: var(--accent)"></span></p><button onclick="closeSuccessModal()" class="btn-primary px-8 py-2 rounded-full">Continue Shopping</button>
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="py-12 px-4 mt-auto" style="background: var(--bg-secondary); border-top: 1px solid var(--border)">
+    <div class="max-w-7xl mx-auto">
+     <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <div class="flex items-center gap-2 mb-4">
+         <div class="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden"><img src="/assets/logo" alt="Tohfah Logo" class="w-full h-full object-contain">
+        </div><span class="font-display text-xl font-semibold" style="color: var(--text-primary)">Tohfah</span>
+       </div>
+       <p class="text-sm" style="color: var(--text-secondary)">Premium gifting for every occasion. Delivering happiness across India.</p>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4" style="color: var(--text-primary)">Quick Links</h4>
+       <ul class="space-y-2 text-sm" style="color: var(--text-secondary)">
+        <li><button onclick="showPage('home')" class="hover:text-purple-600 transition">Home</button></li>
+        <li><button onclick="showPage('gifts')" class="hover:text-purple-600 transition">All Gifts</button></li>
+        <li><button onclick="showPage('occasions')" class="hover:text-purple-600 transition">Occasions</button></li>
+        <li><button onclick="showPage('orders')" class="hover:text-purple-600 transition">Track Order</button></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4" style="color: var(--text-primary)">Support</h4>
+       <ul class="space-y-2 text-sm" style="color: var(--text-secondary)">
+        <li>📞 1800-123-4567</li>
+        <li>📧 support@tohfah.in</li>
+        <li>⏰ 9 AM - 9 PM IST</li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4" style="color: var(--text-primary)">Payment Partners</h4>
+       <div class="flex flex-wrap gap-2"><span class="text-2xl" title="UPI">📱</span> <span class="text-2xl" title="Visa">💳</span> <span class="text-2xl" title="Cash on Delivery">💵</span>
+       </div>
+      </div>
+     </div>
+     <div class="text-center pt-8 border-t" style="border-color: var(--border)">
+      <p class="text-sm" style="color: var(--text-secondary)">© 2026 Tohfah. Made with 💜 in India</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script src="tohfah.js"></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c77a07d34625ace',t:'MTc3MDAxMzY5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Tohfah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tohfah.css">
+</head>
+<body class="min-h-full auth-page">
+  <main class="min-h-screen flex items-center justify-center px-4 py-10">
+    <section class="glass-card rounded-2xl w-full max-w-md p-8">
+      <div class="text-center mb-8">
+        <h1 class="font-display text-3xl font-bold mb-2" style="color: var(--text-primary)">Welcome Back</h1>
+        <p style="color: var(--text-secondary)">Login with your email and password</p>
+      </div>
+
+      <form id="login-form" class="space-y-4" novalidate>
+        <div>
+          <label for="email" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Email ID</label>
+          <input id="email" name="email" type="email" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="you@example.com">
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Password</label>
+          <input id="password" name="password" type="password" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="Enter your password">
+        </div>
+
+        <button id="login-btn" type="submit" class="btn-primary w-full py-2.5 rounded-lg font-medium">Login</button>
+      </form>
+
+      <p id="login-message" class="mt-4 text-sm text-center" style="color: var(--text-secondary)"></p>
+
+      <div class="mt-5 text-center text-sm" style="color: var(--text-secondary)">
+        <span>New here?</span>
+        <a id="register-link" href="/register" class="font-medium hover:text-purple-600 transition">Create an account</a>
+      </div>
+
+      <div class="mt-4 text-center">
+        <a href="/" class="text-sm hover:text-purple-600 transition" style="color: var(--text-secondary)">Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

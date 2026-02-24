@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Tohfah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tohfah.css">
+</head>
+<body class="min-h-full auth-page">
+  <main class="min-h-screen flex items-center justify-center px-4 py-10">
+    <section class="glass-card rounded-2xl w-full max-w-md p-8">
+      <div class="text-center mb-8">
+        <h1 class="font-display text-3xl font-bold mb-2" style="color: var(--text-primary)">Create Account</h1>
+        <p style="color: var(--text-secondary)">Register to place orders and track them</p>
+      </div>
+
+      <form id="register-form" class="space-y-4" novalidate>
+        <div>
+          <label for="name" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Full Name</label>
+          <input id="name" name="name" type="text" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="Your full name">
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Email ID</label>
+          <input id="email" name="email" type="email" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="you@example.com">
+        </div>
+
+        <div>
+          <label for="phone" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Phone Number</label>
+          <input id="phone" name="phone" type="tel" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="10-digit mobile number">
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Password</label>
+          <input id="password" name="password" type="password" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="At least 4 characters">
+        </div>
+
+        <div>
+          <label for="confirm-password" class="block text-sm font-medium mb-2" style="color: var(--text-secondary)">Confirm Password</label>
+          <input id="confirm-password" name="confirm-password" type="password" required class="input-field w-full px-4 py-2 rounded-lg" placeholder="Re-enter password">
+        </div>
+
+        <button id="register-btn" type="submit" class="btn-primary w-full py-2.5 rounded-lg font-medium">Create Account</button>
+      </form>
+
+      <p id="register-message" class="mt-4 text-sm text-center" style="color: var(--text-secondary)"></p>
+
+      <div class="mt-5 text-center text-sm" style="color: var(--text-secondary)">
+        <span>Already have an account?</span>
+        <a id="login-link" href="/login" class="font-medium hover:text-purple-600 transition">Login</a>
+      </div>
+
+      <div class="mt-4 text-center">
+        <a href="/" class="text-sm hover:text-purple-600 transition" style="color: var(--text-secondary)">Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="register.js"></script>
+</body>
+</html>
